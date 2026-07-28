@@ -1,0 +1,16 @@
+pandas
+numpy
+scikit-learn
+openpyxl
+matplotlib
+seaborn
+torch
+transformers
+datasets
+opencv-python
+librosa
+whisper @ git+https://github.com/openai/whisper.git
+deepface
+moviepy
+tqdm
+yt-dlp

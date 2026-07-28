@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+venv/
+.venv/
+env/
+
+# Data & annotations (private — not for redistribution)
+raw_annotations/
+*.xlsx
+*.csv
+Master_Dataset_Final.xlsx
+train.csv
+val.csv
+test.csv
+
+# Trained models & checkpoints (large binaries — publish via Hugging Face, not git)
+arabert_emotion/
+arabert_emotion_final/
+arabert_emotion_weighted/
+arabert_emotion_weighted_final/
+*.safetensors
+*.bin
+*.h5
+*.pt
+*.pth
+
+# Pipeline run artifacts
+input_video.mp4
+audio.wav
+Emotion_Results.xlsx
+emotions.srt
+video_with_emotions.mp4
+Emotion_Analysis_Package.zip
+Test_Predictions*.xlsx
+Baseline_Comparison_Table.xlsx
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
