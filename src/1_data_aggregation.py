@@ -279,7 +279,18 @@ def split_dataset(master_df, out_dir="."):
 
 
 if __name__ == "__main__":
+    if not os.path.isdir(RAW_DATA_DIR):
+        os.makedirs(RAW_DATA_DIR, exist_ok=True)
+        print(f"Created empty '{RAW_DATA_DIR}/' — put your raw labeled .xlsx files there and re-run.")
+        print("See docs/TRAINING_GUIDE.md for the exact file format expected.")
+        raise SystemExit(1)
+
     excel_files = collect_excel_files(RAW_DATA_DIR)
+    if not excel_files:
+        print(f"No .xlsx files found in '{RAW_DATA_DIR}/'.")
+        print("See docs/TRAINING_GUIDE.md for the exact file format expected.")
+        raise SystemExit(1)
+
     validate_files(excel_files)
     master_df = aggregate_labels(excel_files)
     master_df.to_excel("Master_Dataset_Final.xlsx", index=False)
