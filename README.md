@@ -153,6 +153,19 @@ screenshot of the last one to see the real overlay in action.
 
 ### Option 2: Train the model from scratch | تدريب النموذج من الصفر
 
+**[English]**
+Only needed if you want to fine-tune on **your own** labeled data instead of
+the published model. Put your labeled `.xlsx` files in `raw_annotations/`
+first — see **[docs/TRAINING_GUIDE.md](docs/TRAINING_GUIDE.md)** for the
+exact file format required, what each step's output means, and a
+troubleshooting table. Short version:
+
+**[العربية]**
+مطلوب فقط إذا كنت تريد إعادة التدريب على بياناتك الموسومة **الخاصة** بدلاً
+من النموذج المنشور. ضع ملفات `.xlsx` الموسومة في `raw_annotations/` أولاً —
+راجع **[docs/TRAINING_GUIDE.md](docs/TRAINING_GUIDE.md)** لصيغة الملف الدقيقة
+المطلوبة، ومعنى مخرجات كل خطوة، وجدول لاستكشاف الأخطاء. النسخة المختصرة:
+
 ```bash
 # 1. Turn raw annotated Excel files into a clean, split dataset
 python src/1_data_aggregation.py
@@ -165,6 +178,9 @@ python src/2_train_model.py --mode weighted
 python src/3_evaluate_model.py --model ./arabert_emotion_weighted_final --tag weighted
 python src/3_evaluate_model.py --compare-baselines
 ```
+
+If `raw_annotations/` is missing or empty, step 1 now exits immediately with
+a message pointing you back to the guide instead of crashing uninformatively.
 
 ---
 
